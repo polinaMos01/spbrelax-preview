@@ -1,0 +1,173 @@
+.fin_balance{
+    grid-column: 1;
+    display: grid;
+    gap: 48px;
+}
+@media(min-width:993px){
+    .fin_balance{
+        margin-top: 20px;
+    }
+    .finances .finances__wrap{
+        margin-top: 0;
+    }
+    .finances .finances__links{
+        margin-top: -40px;
+    }
+}
+.fin_balance .payment-manually,
+.fin_balance .payment-block__variant,
+.fin_balance .payment-block {
+    display: grid;
+    gap: 24px;
+}
+.payment-block__variant a{
+    text-decoration: none;
+}
+.fin_balance .payment-block__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 8px 12px 10px;
+    max-width: 285px;
+    width: 100%;
+    background-color: #DD629F;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.35;
+    color: #fff;
+    transition: 0.25s ease-out;
+    transition-property: background-color, color;
+}
+.fin_balance .payment-block__btn:hover{
+    background-color: #E480B2;
+}
+.fin_balance .payment-block__notice {
+    padding: 16px 35px 16px 24px;
+    background-color: #f6f6f6;
+    border-radius: 12px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.35;
+    color: #444143;
+}
+
+.fin_balance .payment-block__notice.newnotice {
+    padding: 16px 35px 16px 80px;
+    background-color: #f6f6f6;
+    border-radius: 12px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.35;
+    color: #444143;
+    border: 2px solid rgba(221, 98, 159, 1);
+    background: url('data:image/svg+xml,<svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 29.75C24.0416 29.75 29.75 24.0416 29.75 17C29.75 9.95837 24.0416 4.25 17 4.25C9.95837 4.25 4.25 9.95837 4.25 17C4.25 24.0416 9.95837 29.75 17 29.75Z" stroke="%23DD629F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 22.667H17.0142V22.6812H17V22.667Z" stroke="%23DD629F" stroke-width="2.25" stroke-linejoin="round"/><path d="M17 16.9997V11.333" stroke="%23DD629F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    background-repeat: no-repeat;
+    background-position: 25px center;
+}
+
+
+.payment-block__notice a{
+    text-decoration:underline;
+}
+
+.payment-block__notice a:hover{
+    text-decoration:none;
+}
+
+.fin_balance .payment-manually__desc {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.35;
+    color: #444143;
+}
+.fin_balance .payment-manually__method {
+    border-radius: 12px;
+    padding: 24px;
+    background-color: #f6f6f6;
+}
+.fin_balance .payment-manually__method-title {
+    margin-bottom: 16px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.35;
+    color: #444143;
+}
+.fin_balance .payment-manually__method-text {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.35;
+    color: #444143;
+}
+.fin_balance .payment-instruction__title {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.35;
+    color: #444143;
+}
+.fin_balance .payment-instruction ol {
+    margin-top: 24px;
+    list-style-type: decimal;
+    list-style-position: inside;
+}
+.fin_balance .payment-instruction ol li:not(:first-child) {
+    margin-top: 24px;
+}
+
+.fin_balance .payment-instruction a {
+    color: #DD629F;
+    -webkit-text-decoration: underline color;
+    text-decoration: underline color;
+    -webkit-transition: 0.25s ease-out;
+    transition: 0.25s ease-out;
+    transition-property: all;
+    -webkit-transition-property: color, -webkit-text-decoration;
+    transition-property: color, -webkit-text-decoration;
+    transition-property: color, text-decoration;
+    transition-property: color, text-decoration, -webkit-text-decoration;
+}
+.payment-instruction a:hover {
+    -webkit-text-decoration: underline transparent;
+    text-decoration: underline transparent;
+}
+
+
+.balcp_content_tg_item {
+    margin-top: 10px;
+}
+.balcp_content_tg_item {
+    padding: 24px 30px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #F6F6F6;
+}
+
+.balcp_content_tg_item img {
+    max-width: 100%;
+    margin-top: 24px;
+}
+
+.balcp_content_tg_item_imgs {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.balcp_content_tg_item p{
+    margin-top: 0;
+}
+
+.balcp_content_tg_item p + p {
+    margin-top: 20px;
+}
+
+@media screen and (max-width: 808px) {
+    .balcp_content_tg_item_imgs {
+        flex-direction: column;
+    }
+
+    .balcp_content_tg_item{
+        padding: 15px;
+    }
+}

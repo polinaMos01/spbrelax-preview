@@ -1,0 +1,46 @@
+.filling-section__masseuse {
+    align-items: flex-start;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 12px;
+    border: 1px solid #0002;
+}
+
+.filling-section__masseuse .checkbox{
+    margin-right: 0;
+}
+.filling-section__masseuse .checkbox__pseudo {
+    background-color: #fff;
+}
+
+.filling-section__masseuse_bl {
+    margin-top: 42px;
+    padding: 16px;
+    background-color: #f6f6f6;
+    border-radius: 12px;
+    border: 1px solid #0002;
+}
+
+.filling-section__masseuse_descr {
+    color: #6e204e;
+}
+
+.filling-section__masseuse_descr + .filling-section__masseuse{
+    margin-top: 16px;
+}
+.filling-section__masseuse + .filling-section__masseuse {
+    margin-top: 10px;
+}
+
+@media screen and (min-width: 993px) {
+    .filling-section__masseuse-note {
+        width: 100%;
+        max-width: calc(100% - 156px);
+    }
+}
+
+/*@media screen and (max-width: 992px) {*/
+    /*.filling-section__masseuse_descr {*/
+    /*    margin-top: 30px;*/
+    /*}*/
+/*}*/

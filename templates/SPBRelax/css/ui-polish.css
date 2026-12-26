@@ -1,0 +1,1480 @@
+/* ==========================================================================
+   SPBRelax — Clean Airy Editorial Polish (v3)
+   Preserves the exact airy borderless white aesthetic of SPBRelax,
+   fixing ONLY real UX/UI flaws:
+   - Unified Lucide 1.75px icon pack (no mismatched strokes/fills)
+   - Clean typography (TT Commons, readable line-height, tabular numbers)
+   - No heavy card boxes / no stretched heights / 2-line clamp on long names
+   - Clean SPBRelax rose/ivory tags instead of dirty blue & muddy gray
+   - No desktop burger, no garland overlap on hero, no double hover border
+   ========================================================================== */
+
+:root {
+  --spb-brand: #6e204e;
+  --spb-brand-hover: #56163c;
+  --spb-brand-soft: #f8eff4;
+  --spb-rose: #df4b8f;
+  --spb-rose-soft: #fdf0f6;
+  --spb-rose-border: #f4cde0;
+
+  --spb-bg: #ffffff;
+  --spb-surface: #f6f3f5;
+  --spb-surface-hover: #efe9ed;
+  --spb-ink: #1c171a;
+  --spb-ink-2: #5c5258;
+  --spb-ink-muted: #8c8087;
+  --spb-border: #eae3e7;
+  --spb-border-strong: #d9cfd5;
+
+  --spb-verified-bg: rgba(20, 152, 108, 0.92);
+  --spb-online: #22c55e;
+
+  /* Strict 3-step Radius System across the ENTIRE site */
+  --spb-r-sm: 6px;   /* micro: tags, checkboxes, photo badges */
+  --spb-r-md: 10px;  /* controls: filters, sort, buttons, pagination */
+  --spb-r-lg: 14px;  /* containers: header, hero, photo, dropdowns, footer */
+  --spb-r-pill: 999px; /* strictly circular icons & online dot only */
+
+  --spb-font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --spb-font-display: "Montserrat", "Onest", -apple-system, sans-serif;
+  --spb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. BASE TYPOGRAPHY — PURE WHITE AIRY CANVAS
+   -------------------------------------------------------------------------- */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--spb-font) !important;
+  font-size: 15.5px !important;
+  line-height: 1.48 !important;
+  color: var(--spb-ink) !important;
+  background-color: #ffffff !important;
+}
+
+button, input, select, textarea, .btn {
+  font-family: var(--spb-font) !important;
+}
+
+/* Expressive geometric display font ONLY for headings & names (ALL numbers stay Onest!) */
+h1, h2, h3,
+.cover__title,
+.catalog__title,
+.item-card__name,
+.prod-card__name,
+.my-profiles__title,
+.profiles-list__title,
+.about__content h2 {
+  font-family: var(--spb-font-display) !important;
+}
+
+.header__balance,
+.catalog__online .counter,
+.item-card__price-value,
+.item-card__params,
+.prod-card__params {
+  font-variant-numeric: proportional-nums !important;
+  font-feature-settings: "tnum" 0, "pnum" 1 !important;
+}
+
+.item-card__params li span:last-child,
+.item-card__price-value {
+  letter-spacing: -0.02em !important;
+}
+
+button, a, input, select {
+  transition: background-color 0.16s var(--spb-ease),
+              border-color 0.16s var(--spb-ease),
+              color 0.16s var(--spb-ease),
+              box-shadow 0.16s var(--spb-ease);
+}
+
+/* Uniform 1.75px Lucide stroke across all UI icons */
+.header svg,
+.catalog__head svg,
+.filter svg,
+.item-card__location svg,
+.cabinet-sidebar svg {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.75 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  flex-shrink: 0;
+}
+
+@keyframes spbOnlinePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    transform: scale(1);
+    opacity: 1;
+  }
+  65% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    transform: scale(1.12);
+    opacity: 0.65;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.online-light {
+  display: inline-block !important;
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  background: var(--spb-online) !important;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: spbOnlinePulse 1.6s ease-out infinite !important;
+  flex-shrink: 0;
+}
+
+.online-light::before,
+.online-light::after {
+  display: none !important;
+  content: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .online-light {
+    animation: none !important;
+  }
+}
+
+/* 2. HEADER — LIGHT, CLEAN, NO GRAY DOUBLE BAR, NO DESKTOP BURGER
+   -------------------------------------------------------------------------- */
+/* Wider modern container — eliminates huge empty side margins on desktop */
+.header,
+.page-content,
+.cabinet-content,
+.footer {
+  max-width: 1400px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+.page-wrap {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .page-wrap {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}
+
+.header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 12px 0 0 !important;
+  margin-bottom: 14px !important;
+}
+
+.header__container {
+  background: var(--spb-surface) !important;
+  border: none !important;
+  border-radius: var(--spb-r-lg) !important;
+  box-shadow: none !important;
+  padding: 10px 18px !important;
+  min-height: 62px !important;
+  gap: 14px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.header__logo {
+  flex-shrink: 0;
+  margin-right: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* Rule of Inner vs Outer spacing in Header:
+   Logo -(28px)-> NavLinks(gap 4px) -(auto)-> Icons(gap 8px) -(20px)-> Auth(gap 8px) */
+.header__nav {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+
+.header__nav-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin: 0 0 0 28px !important;
+  padding: 0 !important;
+}
+
+.header__nav-links li {
+  margin: 0 !important;
+}
+
+.header__nav-links a {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: var(--spb-ink) !important;
+  padding: 7px 10px !important;
+  border-radius: var(--spb-r-md) !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+}
+
+.header__nav-links a:hover {
+  background: rgba(110, 32, 78, 0.08) !important;
+  color: var(--spb-brand) !important;
+}
+
+/* Icons group: tight 8px inner gap, 20px outer gap before Auth */
+.header__nav-btns {
+  margin: 0 20px 0 auto !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.header__nav-btns > * {
+  margin: 0 !important;
+}
+
+/* Identical circular icons in header */
+.header__nav-btns .btn--circle,
+.header__nav-btns a.btn--circle,
+.header__nav-btns button.btn--circle {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: var(--spb-r-pill) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--spb-border) !important;
+  color: var(--spb-brand) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+}
+
+.header__nav-btns .btn--circle svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.header__nav-btns .btn--circle:hover {
+  background: var(--spb-brand) !important;
+  border-color: var(--spb-brand) !important;
+  color: #ffffff !important;
+}
+
+.header__auth {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0;
+}
+
+.header__login-btn {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-radius: var(--spb-r-md) !important;
+  background: transparent !important;
+  color: var(--spb-ink) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+
+.header__login-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 !important;
+  color: var(--spb-brand) !important;
+}
+
+.header__login-btn:hover {
+  background: rgba(110, 32, 78, 0.08) !important;
+  color: var(--spb-brand) !important;
+}
+
+.header__reg-btn,
+.header__reg-btn.btn,
+.account-btn {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  border-radius: var(--spb-r-md) !important;
+  background: var(--spb-brand) !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.header__reg-btn svg {
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+}
+
+.header__reg-btn:hover,
+.account-btn:hover {
+  background: var(--spb-brand-hover) !important;
+}
+
+/* Hide burger on desktop where nav is already visible */
+@media (min-width: 960px) {
+  .header__menu-btn {
+    display: none !important;
+  }
+}
+
+.header__menu-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: var(--spb-r-pill) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--spb-border) !important;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px !important;
+  padding: 0 !important;
+}
+
+.header__menu-btn span {
+  width: 16px !important;
+  height: 1.75px !important;
+  border-radius: 2px !important;
+  background: var(--spb-brand) !important;
+  margin: 0 !important;
+}
+
+/* 3. HERO BANNER — CLEAN CONTRAST + GARLAND KEPT WITH PROPER CLEARANCE
+   -------------------------------------------------------------------------- */
+.cover {
+  position: relative;
+  border-radius: var(--spb-r-lg) !important;
+  background-color: #0e0a0c !important;
+  margin-top: 6px !important;
+  margin-bottom: 22px !important;
+  padding: 58px 40px 40px 40px !important;
+  min-height: 244px !important;
+  box-shadow: none !important;
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--spb-r-lg);
+  background: linear-gradient(96deg, #0e0a0c 0%, rgba(14, 10, 12, 0.92) 45%, rgba(14, 10, 12, 0.22) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cover__bg-image {
+  border-radius: var(--spb-r-lg) !important;
+  z-index: 0 !important;
+}
+
+.cover__subtitle,
+.cover__title {
+  position: relative;
+  z-index: 2;
+}
+
+.cover__subtitle {
+  font-size: 17px !important;
+  line-height: 1.4 !important;
+  font-weight: 400 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  margin-bottom: 10px !important;
+}
+
+.cover__title {
+  font-size: clamp(24px, 3.2vw, 42px) !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+.cover__holiday-decor {
+  z-index: 3 !important;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .cover {
+    padding: 68px 20px 28px 20px !important;
+    min-height: 206px !important;
+    margin-bottom: 22px !important;
+  }
+  .cover__subtitle {
+    font-size: 14.5px !important;
+  }
+  .cover__title {
+    font-size: 24px !important;
+  }
+}
+
+/* 4. CATALOG HEAD & FILTER PILLS — LIGHT & AIRY
+   -------------------------------------------------------------------------- */
+.catalog__head {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+.catalog__title {
+  font-size: clamp(26px, 2.6vw, 34px) !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  color: var(--spb-rose) !important;
+  letter-spacing: -0.015em;
+  margin: 0 !important;
+}
+
+.catalog__online {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: var(--spb-ink-2) !important;
+  margin: 0 !important;
+}
+
+.catalog__online .online-light {
+  margin-right: 8px !important;
+}
+
+.catalog__selections {
+  margin-left: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.catalog__filter-btn,
+.catalog__filter-btn.btn {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  border-radius: var(--spb-r-md) !important;
+  background: var(--spb-brand) !important;
+  color: #ffffff !important;
+  border: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+.catalog__filter-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  position: static !important;
+  color: #ffffff !important;
+}
+
+@media (min-width: 1024px) {
+  .catalog__filter-btn,
+  .catalog__filter-btn.btn {
+    display: none !important;
+  }
+}
+
+.sort-by {
+  position: relative !important;
+}
+
+.sort-by__opener {
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid var(--spb-border) !important;
+  color: var(--spb-ink) !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer;
+}
+
+.sort-by__opener:hover {
+  border-color: var(--spb-border-strong) !important;
+  background: var(--spb-surface) !important;
+}
+
+.sort-by__opener svg {
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  display: block !important;
+  color: var(--spb-ink-2) !important;
+}
+
+/* Clean modern Sort dropdown — ZERO inner borders, ZERO crude unicode check */
+.sort-by__list {
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  right: 0 !important;
+  min-width: 205px !important;
+  border-radius: var(--spb-r-lg) !important;
+  border: 1px solid var(--spb-border) !important;
+  box-shadow: 0 12px 32px rgba(25, 20, 23, 0.1) !important;
+  background: #ffffff !important;
+  padding: 6px !important;
+  z-index: 40 !important;
+}
+
+.sort-by__val,
+.sort-by__val:not(:last-child) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  height: 36px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-bottom: none !important;
+  border-radius: var(--spb-r-sm) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--spb-ink) !important;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.sort-by__val:hover {
+  background: var(--spb-surface) !important;
+  color: var(--spb-brand) !important;
+}
+
+.sort-by__val.active {
+  background: var(--spb-rose-soft) !important;
+  color: var(--spb-brand) !important;
+  font-weight: 600 !important;
+}
+
+.sort-by__val.active::after {
+  display: none !important;
+  content: none !important;
+}
+
+.filter {
+  margin-top: 0 !important;
+  margin-bottom: 18px !important;
+}
+
+.filter__elements {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+
+.filter__item {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+/* Unified 10px radius matching Sort & Header buttons — perfectly centered arrows */
+.filter__item-opener {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: var(--spb-r-md) !important;
+  border: 1px solid var(--spb-border-strong) !important;
+  background: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  color: var(--spb-ink) !important;
+  gap: 6px !important;
+}
+
+.filter__item-opener span {
+  line-height: 1 !important;
+}
+
+.filter__item-opener svg {
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  display: block !important;
+  position: static !important;
+  top: auto !important;
+  transform: translateY(0.5px);
+  color: var(--spb-ink-muted) !important;
+}
+
+.filter__item-opener:hover,
+.filter__item.opened .filter__item-opener,
+.filter__item.active .filter__item-opener {
+  border-color: var(--spb-brand) !important;
+  background: var(--spb-brand) !important;
+  color: #ffffff !important;
+}
+
+.filter__item-opener:hover svg,
+.filter__item.opened .filter__item-opener svg,
+.filter__item.active .filter__item-opener svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.filter__item-content {
+  border-radius: var(--spb-r-lg) !important;
+  border: 1px solid var(--spb-border) !important;
+  box-shadow: 0 12px 30px rgba(28, 23, 26, 0.09) !important;
+  padding: 16px !important;
+}
+
+.filter button[type="reset"],
+.filter__reset {
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: var(--spb-r-md) !important;
+  background: var(--spb-surface) !important;
+  color: var(--spb-ink-2) !important;
+  border: 1px solid var(--spb-border) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+/* 5. CATALOG CARDS — AIRY BORDERLESS WHITE (ZERO BOX CLUTTER, ZERO STRETCH)
+   -------------------------------------------------------------------------- */
+.catalog__items {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 24px 18px !important;
+  align-items: start !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 1360px) {
+  .catalog__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px 20px !important;
+  }
+}
+
+@media (max-width: 920px) {
+  .catalog__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 16px !important;
+  }
+}
+
+@media (max-width: 580px) {
+  .catalog__items {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+}
+
+.item-card {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 5px !important;
+  border-radius: var(--spb-r-lg) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+
+/* Kill legacy double-border hover pseudo-elements */
+.item-card::before,
+.item-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Refined subtle hover — NO cheap gray box jump, NO jerky scale(1.1) */
+.item-card:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Keep full tall card photo flush with the bottom of the right column (zero hole under photo) */
+.item-card__media {
+  border-radius: var(--spb-r-lg) !important;
+  overflow: hidden !important;
+  aspect-ratio: auto !important;
+  height: 100% !important;
+  min-height: 258px !important;
+  align-self: stretch !important;
+  background: var(--spb-surface) !important;
+  transition: box-shadow 0.28s var(--spb-ease) !important;
+}
+
+.item-card:hover .item-card__media {
+  box-shadow: 0 10px 26px rgba(25, 20, 23, 0.13) !important;
+}
+
+.item-card__photo,
+.item-card__photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.45s var(--spb-ease) !important;
+}
+
+.item-card:hover .item-card__photo img {
+  transform: scale(1.02) !important;
+}
+
+/* Clean floating gold crown — compact so it never touches "Фото проверено" */
+.item-card__top {
+  top: 7px !important;
+  left: 7px !important;
+  right: auto !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.item-card__top svg {
+  width: 18px !important;
+  height: 18px !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+}
+
+/* Frosted glass translucent "Фото проверено" — NO border */
+.item-card__photo-verified {
+  top: 7px !important;
+  right: 7px !important;
+  left: auto !important;
+  border-radius: var(--spb-r-sm) !important;
+  background: rgba(18, 152, 108, 0.58) !important;
+  backdrop-filter: blur(10px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+  border: none !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  padding: 3px 7px !important;
+  line-height: 1.2 !important;
+  gap: 3px !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.item-card__photo-verified svg {
+  width: 12px !important;
+  height: 12px !important;
+  fill: none !important;
+  stroke: #ffffff !important;
+  stroke-width: 2 !important;
+}
+
+/* Pure white heart directly on photo — NO dark circle backdrop, NO border */
+.item-card__favourites-btn,
+.prod-card__favourites-btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 5 !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  cursor: pointer;
+}
+
+.item-card__favourites-btn svg,
+.prod-card__favourites-btn svg {
+  width: 20px !important;
+  height: 20px !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: none !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
+
+.item-card__favourites-btn:hover,
+.prod-card__favourites-btn:hover {
+  background: transparent !important;
+  border: none !important;
+  transform: scale(1.1);
+}
+
+.item-card__favourites-btn.active svg,
+.item-card__favourites-btn[data-type="minus"] svg,
+.prod-card__favourites-btn.active svg,
+.prod-card__favourites-btn[data-type="minus"] svg {
+  color: var(--spb-rose) !important;
+  stroke: var(--spb-rose) !important;
+  fill: var(--spb-rose) !important;
+}
+
+/* Translucent frosted-glass photo/video badges with original filled icons */
+.item-card__count-photo,
+.item-card__count-video {
+  border-radius: 8px !important;
+  background: rgba(20, 16, 19, 0.36) !important;
+  backdrop-filter: blur(10px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+  border: none !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+
+.item-card__count-photo svg,
+.item-card__count-video svg {
+  width: 14px !important;
+  height: 14px !important;
+  fill: #ffffff !important;
+  stroke: none !important;
+}
+
+.item-card__info {
+  padding: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Strict 3-step type scale inside card: 16px (name/price), 13px (metro/params/labels), 11px (tags/badges) */
+.item-card__name {
+  font-size: 16px !important;
+  line-height: 1.22 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  color: var(--spb-rose) !important;
+  margin-bottom: 4px !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+/* Single-line metro with clean ellipsis (...) — display:block required for text-overflow:ellipsis on direct text nodes */
+.item-card__location {
+  display: block !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.01em;
+  color: var(--spb-ink) !important;
+  margin-bottom: 8px !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.item-card__location svg {
+  display: inline-block !important;
+  vertical-align: -2px !important;
+  width: 13px !important;
+  height: 13px !important;
+  margin: 0 5px 0 0 !important;
+  color: var(--spb-rose) !important;
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+.prod-card__location svg {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--spb-rose) !important;
+  fill: currentColor !important;
+  stroke: none !important;
+  flex-shrink: 0;
+}
+
+.item-card__params {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+  margin: 0 0 6px 0 !important;
+  padding: 0 !important;
+}
+
+.item-card__params li {
+  display: flex !important;
+  align-items: flex-end !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-bottom: none !important;
+  background: none !important;
+}
+
+.item-card__params li span {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+
+/* Keep the clean subtle dotted leaders between label and value as in original */
+.item-card__params li span:first-child {
+  display: flex !important;
+  align-items: flex-end !important;
+  flex-grow: 1 !important;
+  color: var(--spb-ink-2) !important;
+  font-weight: 400 !important;
+  background: transparent !important;
+}
+
+.item-card__params li span:first-child::after {
+  content: "" !important;
+  display: block !important;
+  flex-grow: 1 !important;
+  margin: 0 5px 3px 5px !important;
+  border-bottom: 1px dotted #cfc6cc !important;
+  background: none !important;
+}
+
+.item-card__params li span:last-child {
+  color: var(--spb-ink) !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+}
+
+.item-card__prices {
+  margin: 5px 0 6px 0 !important;
+  padding: 7px 0 0 0 !important;
+  border-top: 1px solid rgba(110, 32, 78, 0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.item-card__price-item {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  line-height: 1.25 !important;
+}
+
+/* Bold dark "час / выезд" labels just like original SPBRelax */
+.item-card__price-type {
+  font-size: 13px !important;
+  color: var(--spb-ink) !important;
+  font-weight: 600 !important;
+}
+
+.item-card__price-value {
+  font-family: var(--spb-font) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  color: var(--spb-brand) !important;
+}
+
+/* Ultra-compact flex-wrap chips — unified 6px radius, 11px micro scale */
+.item-card__services {
+  margin: 5px 0 0 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.item-card__services-item {
+  margin: 0 !important;
+  padding: 2px 6px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  -webkit-box-flex: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: var(--spb-r-sm) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  background-color: #ffffff !important;
+  color: var(--spb-ink-2) !important;
+  border: 1px solid var(--spb-border) !important;
+}
+
+.item-card__services-item:first-child,
+.item-card__services-item--accent {
+  width: auto !important;
+  background-color: var(--spb-rose-soft) !important;
+  color: var(--spb-brand) !important;
+  border: 1px solid var(--spb-rose-border) !important;
+  font-weight: 600 !important;
+}
+
+/* Larger, comfortable service tags on mobile where card is 1 per row */
+@media (max-width: 768px) {
+  .item-card__services {
+    gap: 6px !important;
+    margin-top: 8px !important;
+  }
+  .item-card__services-item {
+    font-size: 12.5px !important;
+    padding: 4px 10px !important;
+    line-height: 1.3 !important;
+  }
+}
+
+/* 6. PROFILE PAGE (FULLSTORY) & LK ESSENTIALS
+   -------------------------------------------------------------------------- */
+.prod-card__profile-number {
+  display: inline-flex;
+  width: fit-content;
+  font-size: 13.5px !important;
+  color: var(--spb-ink-muted) !important;
+  background: var(--spb-surface);
+  padding: 4px 12px;
+  border-radius: var(--spb-r-pill);
+}
+
+.prod-card__show-phone {
+  height: 48px !important;
+  border-radius: var(--spb-r-md) !important;
+  background: var(--spb-brand) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.prod-card__params li::before,
+.prod-card__params li::after,
+.prod-card__params li span:first-child::before,
+.prod-card__params li span:first-child::after {
+  display: none !important;
+  content: none !important;
+}
+
+.prod-card__params li {
+  border-bottom: 1px solid var(--spb-border);
+  padding: 5px 0 !important;
+}
+
+.tariffs__item,
+.tariff-card {
+  border-radius: var(--spb-r-lg) !important;
+  background: var(--spb-rose-soft) !important;
+  border: 1px solid var(--spb-rose-border) !important;
+}
+
+.tariffs__item svg,
+.tariff-card svg {
+  color: var(--spb-rose) !important;
+  fill: var(--spb-rose) !important;
+}
+
+.btn,
+.age_confirm_button {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+/* 7. PAGINATION — CLEAN MODERN NUMBERED BUTTONS
+   -------------------------------------------------------------------------- */
+.pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 40px 0 48px !important;
+}
+
+.pagination__list {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.pagination__list li {
+  margin: 0 !important;
+}
+
+.pagination__list li a,
+.pagination__list li span,
+.pagination__prev,
+.pagination__next {
+  min-width: 38px !important;
+  height: 38px !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff !important;
+  border: 1px solid var(--spb-border) !important;
+  color: var(--spb-ink) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.pagination__list li span:not(.active) {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--spb-ink-muted) !important;
+}
+
+.pagination__list li.active span,
+.pagination__list li.active a {
+  background: var(--spb-brand) !important;
+  border-color: var(--spb-brand) !important;
+  color: #ffffff !important;
+}
+
+.pagination__list li a:hover,
+.pagination__prev:hover,
+.pagination__next:hover {
+  background: var(--spb-rose-soft) !important;
+  border-color: var(--spb-rose-border) !important;
+  color: var(--spb-brand) !important;
+}
+
+.pagination__prev svg,
+.pagination__next svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.75 !important;
+}
+
+.pagination__next svg {
+  transform: rotate(-90deg);
+}
+
+.pagination__prev svg {
+  transform: rotate(90deg);
+}
+
+/* 8. ABOUT SECTION & POLISHED FOOTER
+   -------------------------------------------------------------------------- */
+.about {
+  border-radius: var(--spb-r-lg) !important;
+  margin-bottom: 48px !important;
+  gap: 28px !important;
+}
+
+.about__image {
+  border-radius: var(--spb-r-lg) !important;
+  overflow: hidden !important;
+}
+
+.about__content h2 {
+  font-size: 22px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  color: var(--spb-brand) !important;
+  margin-bottom: 12px !important;
+}
+
+.about__content p {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: var(--spb-ink-2) !important;
+}
+
+.footer {
+  margin-top: 32px !important;
+  padding: 32px 28px !important;
+  border-radius: var(--spb-r-lg) !important;
+  background: var(--spb-surface) !important;
+  border: 1px solid var(--spb-border) !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr minmax(260px, 380px) !important;
+  align-items: center !important;
+  gap: 24px 36px !important;
+  margin-bottom: 24px !important;
+}
+
+.footer__logo {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.footer__copy {
+  font-size: 13.5px !important;
+  line-height: 1.7 !important;
+  color: var(--spb-ink-2) !important;
+  margin: 0 !important;
+}
+
+.footer__mail {
+  color: var(--spb-brand) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+.footer__mail:hover {
+  color: var(--spb-rose) !important;
+  text-decoration: underline !important;
+}
+
+.footer__warn {
+  font-size: 12.5px !important;
+  line-height: 1.55 !important;
+  color: var(--spb-ink-muted) !important;
+  margin: 0 !important;
+  text-align: right !important;
+}
+
+@media (max-width: 900px) {
+  .footer {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 24px 20px !important;
+  }
+  .footer__warn {
+    text-align: left !important;
+  }
+}
+
+/* 9. CLEAN BRANDED LOADING SPINNER (replaces clunky blue DLE #loading-layer SVG)
+   -------------------------------------------------------------------------- */
+@keyframes spbSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#loading-layer {
+  padding: 14px !important;
+  border-radius: var(--spb-r-lg) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--spb-border) !important;
+  box-shadow: 0 12px 32px rgba(25, 20, 23, 0.12) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#loading-layer svg {
+  display: none !important;
+}
+
+#loading-layer::before {
+  content: "" !important;
+  display: block !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  border: 2.5px solid var(--spb-rose-border) !important;
+  border-top-color: var(--spb-brand) !important;
+  animation: spbSpin 0.65s linear infinite !important;
+}
+
+/* 10. AGE CONFIRM MODAL (18+ gate) — fix jQuery .show() display:block + UI polish
+   -------------------------------------------------------------------------- */
+.age_confirm:not([style*="display: none"]) {
+  display: flex !important;
+}
+
+.age_confirm {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 90000 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  padding: 64px 16px 24px !important;
+  background: rgba(18, 12, 16, 0.72) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  overflow-y: auto !important;
+}
+
+.age_confirm .bg {
+  width: 100% !important;
+  max-width: 420px !important;
+  margin: auto !important;
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 60px rgba(15, 8, 13, 0.35) !important;
+  position: relative !important;
+}
+
+.age_confirm .bg::before {
+  pointer-events: none !important;
+  border-radius: 20px !important;
+  background-size: 100% auto !important;
+}
+
+.age_confirm .cont {
+  padding: 0 32px 36px !important;
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.age_confirm_image {
+  margin-top: -54px !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.age_confirm_image img {
+  display: block !important;
+  max-width: 180px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.age_confirm_text {
+  font-family: var(--spb-font-head) !important;
+  font-weight: 700 !important;
+  font-size: 21px !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--spb-ink) !important;
+  text-align: center !important;
+  margin-top: 20px !important;
+}
+
+.age_confirm_button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 320px !important;
+  height: 48px !important;
+  padding: 0 24px !important;
+  margin: 24px auto 0 !important;
+  border: none !important;
+  border-radius: var(--spb-r-md) !important;
+  background-color: var(--spb-brand) !important;
+  font-family: var(--spb-font-ui) !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease, transform 0.15s ease !important;
+}
+
+.age_confirm_button:hover {
+  background-color: var(--spb-rose) !important;
+  color: #ffffff !important;
+}
+
+.age_confirm_button:active {
+  transform: scale(0.985) !important;
+}
+
+@media (max-width: 576px) {
+  .age_confirm {
+    padding: 52px 16px 20px !important;
+  }
+  .age_confirm .bg {
+    max-width: 332px !important;
+    border-radius: 18px !important;
+  }
+  .age_confirm .cont {
+    padding: 0 20px 28px !important;
+  }
+  .age_confirm_image {
+    margin-top: -42px !important;
+  }
+  .age_confirm_image img {
+    max-width: 148px !important;
+  }
+  .age_confirm_text {
+    font-size: 19px !important;
+    line-height: 1.32 !important;
+    margin-top: 16px !important;
+  }
+  .age_confirm_button {
+    height: 46px !important;
+    margin-top: 20px !important;
+  }
+}
